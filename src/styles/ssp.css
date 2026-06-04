@@ -1,0 +1,236 @@
+/* ============================================================
+   Sport Santé Prévention — système visuel partagé
+   Marine + Orange (logo SSP), énergie sport/santé
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Archivo:wght@500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+
+:root {
+  /* Marque */
+  --marine-900: #0f2747;
+  --marine-800: #16335c;
+  --marine: #1d3f70;
+  --marine-600: #2a5491;
+  --marine-400: #5b7fb0;
+
+  --orange: #d4731b;
+  --orange-600: #b85f12;
+  --orange-300: #f0a766;
+
+  --santo: #1f9b74; /* vert santé, usage parcimonieux */
+  --santo-50: #e7f4ee;
+
+  --sand: #f7f3ec;
+  --sand-200: #efe8da;
+  --cream: #fcfaf6;
+  --ink: #15233b;
+  --muted: #5d6b80;
+  --line: #e4ddd0;
+  --white: #ffffff;
+
+  --font-head: 'Sora', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-disp: 'Archivo', sans-serif;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 2px 8px rgba(16, 39, 71, 0.06);
+  --shadow-md: 0 14px 40px -18px rgba(16, 39, 71, 0.28);
+  --shadow-lg: 0 30px 70px -28px rgba(16, 39, 71, 0.42);
+  --maxw: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  line-height: 1.08;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.font-disp {
+  font-family: var(--font-disp);
+}
+
+.eyebrow {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange-600);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--orange);
+  display: inline-block;
+}
+
+/* Boutons */
+.btn {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 26px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+  text-align: center;
+  line-height: 1;
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+.btn-primary {
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(212, 115, 27, 0.7);
+}
+.btn-primary:hover {
+  background: var(--orange-600);
+  transform: translateY(-2px);
+}
+.btn-marine {
+  background: var(--marine);
+  color: #fff;
+}
+.btn-marine:hover {
+  background: var(--marine-800);
+  transform: translateY(-2px);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--marine);
+  border: 1.5px solid var(--line);
+}
+.btn-ghost:hover {
+  border-color: var(--marine-400);
+  background: #fff;
+}
+.btn-light {
+  background: #fff;
+  color: var(--marine);
+}
+.btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Logo SSP recréé en SVG/CSS */
+.ssp-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.ssp-mark {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: var(--marine);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.ssp-logo .name {
+  line-height: 1.05;
+}
+.ssp-logo .name b {
+  font-family: var(--font-head);
+  font-weight: 800;
+  color: var(--marine);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  display: block;
+}
+.ssp-logo .name span {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* utilitaires */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--santo-50);
+  color: var(--santo);
+}
+.section {
+  padding: 96px 0;
+}
+.section-sm {
+  padding: 64px 0;
+}
+.center {
+  text-align: center;
+}
+.lead {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 64px 0;
+  }
+  .wrap {
+    padding: 0 20px;
+  }
+}

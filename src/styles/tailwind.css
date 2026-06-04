@@ -1,0 +1,26 @@
+/* ============================================================
+   Tailwind v4 — utilitaires UNIQUEMENT (sans preflight).
+   On n'importe pas la couche "base" (reset global) pour ne pas
+   perturber le design system CSS maison (ssp.css / direction2.css).
+   Les tokens sémantiques shadcn sont mappés sur la palette SSP.
+   ============================================================ */
+
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  /* Tokens sémantiques façon shadcn, mappés SSP */
+  --color-background: #fcfaf6; /* cream */
+  --color-muted: #ffffff; /* carte blanche */
+  --color-muted-foreground: #5d6b80; /* texte secondaire */
+  --color-border: #e4ddd0; /* ligne */
+
+  /* Marque SSP (utilisable en bg-marine / text-orange, etc.) */
+  --color-marine: #1d3f70;
+  --color-marine-900: #0f2747;
+  --color-orange: #d4731b;
+  --color-orange-300: #f0a766;
+  --color-ink: #15233b;
+}

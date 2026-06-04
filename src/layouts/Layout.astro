@@ -1,0 +1,29 @@
+---
+import '../styles/tailwind.css'
+import '../styles/ssp.css'
+import '../styles/direction2.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'Sport Santé Prévention — Bouger, prévenir',
+  description = "Kinésithérapeutes, psychologues du travail et ergothérapeutes réunis pour prévenir, soulager et accompagner — entreprises comme particuliers. Châteaugiron · Acigné.",
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

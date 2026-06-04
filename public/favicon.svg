@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect x="2" y="2" width="96" height="96" rx="18" fill="#1d3f70" />
+  <rect x="2" y="2" width="96" height="96" rx="18" fill="none" stroke="#d4731b" stroke-width="2" opacity="0.6" />
+  <text x="50" y="62" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="30" font-weight="800" fill="#d4731b">SSP</text>
+</svg>

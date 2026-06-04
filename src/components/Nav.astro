@@ -1,0 +1,25 @@
+---
+import SspLogo from './SspLogo.astro'
+---
+<nav class="nav2">
+  <div class="wrap">
+    <SspLogo uid="nav" href="#" subLabel="Santé physique & mentale" />
+    <div class="links"><a href="#metiers2">Métiers</a><a href="#equipe">Équipe</a><a href="#split2">Entreprises</a><a href="#split2">Particuliers</a><a href="#contact2">Contact</a></div>
+    <a class="btn btn-primary" href="#contact2">Nous contacter</a>
+  </div>
+</nav>
+
+<script>
+  // La nav est transparente par-dessus le hero (image plein écran), puis
+  // devient marine solide dès qu'on a dépassé la section hero.
+  const nav = document.querySelector('.nav2')
+  const hero = document.getElementById('sxhero')
+  function syncNav() {
+    if (!nav) return
+    const solid = !hero || hero.getBoundingClientRect().bottom <= 80
+    nav.classList.toggle('is-solid', solid)
+  }
+  syncNav()
+  window.addEventListener('scroll', syncNav, { passive: true })
+  window.addEventListener('resize', syncNav)
+</script>

@@ -1,0 +1,43 @@
+---
+// Logo SSP recréé fidèlement en SVG (médaillon marine, anneau orange,
+// texte circulaire "SPORT · SANTÉ · PRÉVENTION", monogramme "SSP").
+interface Props {
+  uid?: string
+  size?: number
+  href?: string
+  nameColor?: string
+  subColor?: string
+  subLabel?: string
+}
+
+const {
+  uid = 'ssp',
+  size = 50,
+  href = '#',
+  nameColor,
+  subColor,
+  subLabel = 'Santé physique & mentale',
+} = Astro.props
+
+const pathId = `ssp-arc-${uid}`
+---
+
+<a class="ssp-logo" href={href}>
+  <span class="ssp-mark">
+    <svg viewBox="0 0 100 100" width={size} height={size} aria-label="SSP">
+      <defs>
+        <path id={pathId} d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"></path>
+      </defs>
+      <rect x="2" y="2" width="96" height="96" rx="18" fill="#1d3f70"></rect>
+      <rect x="2" y="2" width="96" height="96" rx="18" fill="none" stroke="#d4731b" stroke-width="1.2" opacity="0.5"></rect>
+      <text font-family="Sora, sans-serif" font-size="9.2" font-weight="600" letter-spacing="1.4" fill="#e7c79a">
+        <textPath href={`#${pathId}`} startOffset="0%">SPORT&#160;·&#160;SANTÉ&#160;·&#160;PRÉVENTION&#160;·&#160;</textPath>
+      </text>
+      <text x="50" y="60" text-anchor="middle" font-family="Sora, sans-serif" font-size="27" font-weight="800" fill="#d4731b">SSP</text>
+    </svg>
+  </span>
+  <span class="name">
+    <b style={nameColor ? `color:${nameColor}` : undefined}>SPORT SANTÉ PRÉVENTION</b>
+    <span style={subColor ? `color:${subColor}` : undefined}>{subLabel}</span>
+  </span>
+</a>

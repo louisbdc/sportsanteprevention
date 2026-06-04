@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import ScrollExpandHero from '../components/ScrollExpandHero.tsx'
+import StatBand from '../components/StatBand.astro'
+import QuickContact from '../components/QuickContact.tsx'
+import Metiers from '../components/Metiers.astro'
+import Split from '../components/Split.astro'
+import Equipe from '../components/Equipe.astro'
+import Avis from '../components/Avis.astro'
+import Cta from '../components/Cta.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+
+const HERO_BG =
+  'https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=1920&q=80&auto=format&fit=crop'
+const HERO_MEDIA =
+  'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1280&q=80&auto=format&fit=crop'
+---
+
+<Layout>
+  <Nav />
+  <ScrollExpandHero
+    client:load
+    bgSrc={HERO_BG}
+    mediaSrc={HERO_MEDIA}
+    line1="BOUGER"
+    line2="PRÉVENIR"
+    revealText="Kinés, psychologues du travail & ergothérapeutes réunis pour prévenir, soulager et accompagner — entreprises comme particuliers."
+    seoTitle="Sport Santé Prévention — kinésithérapeutes, psychologues et ergothérapeutes pour la santé physique et mentale, en entreprise et pour les particuliers."
+  />
+  <StatBand />
+  <QuickContact client:visible />
+  <Metiers />
+  <Split />
+  <Equipe />
+  <Avis />
+  <Cta />
+  <SiteFooter />
+</Layout>

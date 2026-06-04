@@ -1,0 +1,99 @@
+---
+// Section « Qui sommes-nous ? » — registre éditorial repris de la Direction 3
+// (serif Newsreader, disciplines numérotées en chiffres romains, grille de
+// portraits). Les portraits sont des emplacements à monogramme : ce sont de
+// vraies personnes, on évite les visages stock — à remplacer par les vraies
+// photos d'équipe (renseigner `photo` sur chaque personne).
+
+interface Person {
+  name: string
+  role: string
+  photo?: string
+}
+interface Discipline {
+  idx: string
+  title: string
+  role: string
+  people: Person[]
+}
+
+const disciplines: Discipline[] = [
+  {
+    idx: 'I.',
+    title: 'Kinésithérapeutes',
+    role: 'Le corps & le mouvement',
+    people: [
+      { name: 'Jean-François Poirier', role: 'Kinésithérapeute · fondateur', photo: '/team/jean-francois-poirier.jpg' },
+      { name: 'Julien Monfort', role: 'Kinésithérapeute', photo: '/team/julien-monfort.jpg' },
+      { name: 'Véronique Monfort', role: 'Kinésithérapeute', photo: '/team/veronique-monfort.png' },
+      { name: 'Samuel Millet', role: 'Kinésithérapeute', photo: '/team/samuel-millet.jpg' },
+    ],
+  },
+  {
+    idx: 'II.',
+    title: 'Psychologues du travail',
+    role: "L'esprit & le collectif",
+    people: [
+      { name: 'Fatou Liliane Diop', role: 'Psychologue du travail', photo: '/team/fatou-liliane-diop.jpg' },
+      { name: 'Julie Dauly-Renaud', role: 'Psychologue du travail', photo: '/team/julie-dauly-renaud.png' },
+      { name: 'Isabelle Rault', role: 'Psychologue du travail', photo: '/team/isabelle-rault.png' },
+    ],
+  },
+  {
+    idx: 'III.',
+    title: 'Ergothérapeutes',
+    role: "Le quotidien & l'autonomie",
+    people: [
+      { name: 'Sandrine Louvel', role: 'Ergothérapeute', photo: '/team/sandrine-louvel.jpg' },
+      { name: 'Émeline Lemoigne', role: 'Ergothérapeute', photo: '/team/emeline-lemoigne.jpg' },
+      { name: 'Hélène Jegat', role: 'Ergothérapeute' },
+    ],
+  },
+]
+
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/)
+  const first = parts[0]?.[0] ?? ''
+  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? '') : ''
+  return (first + last).toUpperCase()
+}
+---
+
+<section class="section equipe3" id="equipe">
+  <div class="wrap">
+    <div class="team3head">
+      <div class="ek">Qui sommes-nous ?</div>
+      <h2>Une équipe, trois regards complémentaires</h2>
+      <p>Derrière chaque accompagnement, des professionnels diplômés qui travaillent ensemble.</p>
+    </div>
+
+    {
+      disciplines.map((d) => (
+        <div class="disc">
+          <div class="disc-top">
+            <span class="idx">{d.idx}</span>
+            <h3>{d.title}</h3>
+            <span class="role">{d.role}</span>
+          </div>
+          <div class="ppl">
+            {d.people.map((person) => (
+              <div class="person">
+                <div class="ph3">
+                  {person.photo ? (
+                    <img src={person.photo} alt={person.name} />
+                  ) : (
+                    <span class="monogram" aria-hidden="true">
+                      {initials(person.name)}
+                    </span>
+                  )}
+                </div>
+                <b>{person.name}</b>
+                <span>{person.role}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
