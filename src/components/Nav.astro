@@ -1,19 +1,46 @@
 ---
 import SspLogo from './SspLogo.astro'
+
+const links = [
+  { href: '#metiers2', label: 'Métiers' },
+  { href: '#equipe', label: 'Équipe' },
+  { href: '#split2', label: 'Entreprises' },
+  { href: '#split2', label: 'Particuliers' },
+  { href: '#contact2', label: 'Contact' },
+]
 ---
+
 <nav class="nav2">
   <div class="wrap">
     <SspLogo uid="nav" href="#" subLabel="Santé physique & mentale" />
-    <div class="links"><a href="#metiers2">Métiers</a><a href="#equipe">Équipe</a><a href="#split2">Entreprises</a><a href="#split2">Particuliers</a><a href="#contact2">Contact</a></div>
+    <div class="links">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+    <a class="btn btn-primary nav2-cta" href="#contact2">Nous contacter</a>
+    <button
+      class="nav2-burger"
+      type="button"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="nav2-mobile"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <!-- Menu mobile (caché sur desktop) -->
+  <div class="nav2-mobile" id="nav2-mobile">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
     <a class="btn btn-primary" href="#contact2">Nous contacter</a>
   </div>
 </nav>
 
 <script>
-  // La nav est transparente par-dessus le hero (image plein écran), puis
-  // devient marine solide dès qu'on a dépassé la section hero.
   const nav = document.querySelector('.nav2')
   const hero = document.getElementById('sxhero')
+  const burger = document.querySelector('.nav2-burger')
+  const mobileMenu = document.getElementById('nav2-mobile')
+
+  // Transparente au-dessus du hero → marine solide ensuite.
   function syncNav() {
     if (!nav) return
     const solid = !hero || hero.getBoundingClientRect().bottom <= 80
@@ -22,4 +49,20 @@ import SspLogo from './SspLogo.astro'
   syncNav()
   window.addEventListener('scroll', syncNav, { passive: true })
   window.addEventListener('resize', syncNav)
+
+  // Menu mobile (burger)
+  function setMenu(open: boolean) {
+    if (!nav || !burger) return
+    nav.classList.toggle('is-open', open)
+    burger.setAttribute('aria-expanded', String(open))
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu')
+  }
+  burger?.addEventListener('click', () => setMenu(!nav?.classList.contains('is-open')))
+  mobileMenu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => setMenu(false)),
+  )
+  // Refermer si on repasse en desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 980) setMenu(false)
+  })
 </script>
